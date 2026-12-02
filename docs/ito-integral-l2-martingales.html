@@ -32,7 +32,11 @@
 </header>
 <nav class="toc" aria-label="On this page">
 <span class="toc-title">4. Construction of Itô's Integral with Respect to Continuous $L^2$-Bounded Martingales</span>
-<div class="toc-links"><a href="#lecture-17">Lecture 17</a></div>
+<div class="toc-links"><a href="#lecture-17">Lecture 17</a>
+<a href="#lecture-18">Lecture 18</a>
+<a href="#lecture-19">Lecture 19</a>
+<a href="#lecture-20">Lecture 20</a>
+<a href="#lecture-21">Lecture 21</a></div>
 </nav>
 <main>
 <h1>Chapter 4<br><span class="chapter-name">Construction of Itô's Integral with Respect to Continuous $L^2$-Bounded Martingales</span></h1>
@@ -178,6 +182,625 @@ The proof is omitted. (The idea is to use a version of the monotone class theore
  \E \left(\int_0^\infty H_s^2 d[M]_s \right)
 \]
 One side is $\|(H \cdot M)_\infty\|_2^2$, and the other is $\|H\|_M^2$. This means that the mapping $I \colon b\mcal{E} \cap L^2(M) \to L^2(\F_\infty)$ defined by $I(H) = (H \cdot M)_\infty$ is an isometry. Since $b\mcal{E}$ is dense in $L^2(M)$, this isometry extends uniquely to the closure $\overline{b \mcal{E}} = L^2(M)$.</p>
+<h2 id="lecture-18"><a class="anchor" href="#lecture-18">Lecture 18</a></h2>
+<h3 id="the-ito-integral-with-respect-to-a-continuous-martingale"><a class="anchor" href="#the-ito-integral-with-respect-to-a-continuous-martingale">The Itô integral with respect to a continuous martingale</a></h3>
+<p>Let \(M\) be a continuous, square-integrable martingale with \(M_0=0\), and let \(H\in L^2(M)\). The Itô integral \(H\mathbin{\cdot}M\) is defined as the image of \(H\) under the continuous extension of the isometry initially defined for simple predictable processes. In particular,
+\[
+\mathbb{E}\left[(H\mathbin{\cdot}M)_\infty^2\right]
+=
+\mathbb{E}\left[\int_0^\infty H_s^2\,d[M]_s\right].
+\]
+Here \([M]\) is the quadratic variation of \(M\).</p>
+<h3 id="localization"><a class="anchor" href="#localization">Localization</a></h3>
+<p>We extend the definition of the stochastic integral to locally bounded integrands and continuous local martingales.</p>
+<p>Write \(b\mathcal{P}\) for the bounded predictable processes, and define
+\[
+lb\mathcal{P}
+=
+\left\{
+H\text{ predictable}:
+\begin{array}{l}
+\text{there exist stopping times }T_n\uparrow\infty\text{ a.s.}\\
+\text{such that }H\mathbf{1}_{(0,T_n]}\in b\mathcal{P}
+\end{array}
+\right\}.
+\]
+Thus, a process is locally bounded if it becomes bounded after stopping along a sequence of stopping times increasing to infinity.</p>
+<p>Similarly, define
+\[
+\mathcal{M}_{0,\mathrm{loc}}^2
+=
+\left\{
+M:
+\begin{array}{l}
+M\text{ is a continuous local martingale with }M_0=0,\\
+\text{and there exist stopping times }T_n\uparrow\infty\text{ a.s.}\\
+\text{such that }M^{T_n}\in\mathcal{M}_0^2
+\end{array}
+\right\},
+\]
+where \(M^{T_n}_t:=M_{t\wedge T_n}\), and \(\mathcal{M}_0^2\) denotes the square-integrable martingales starting at zero.</p>
+<p>Given \(H\in lb\mathcal{P}\) and \(M\in\mathcal{M}_{0,\mathrm{loc}}^2\), choose a common localizing sequence \((T_n)\) for \(H\) and \(M\). Such a sequence can be obtained by taking minima of localizing times. Define the integral, up to time \(T_n\), by
+\[
+(H\mathbin{\cdot}M)_t
+=
+\left(
+H\mathbf{1}_{(0,T_n]}\mathbin{\cdot}M^{T_n}
+\right)_t,
+\qquad t\leq T_n.
+\]
+These definitions are consistent: if \(m,n\) are indices, then
+\[
+\left(H\mathbf{1}_{(0,T_n]}\mathbin{\cdot}M^{T_n}\right)_t
+=
+\left(H\mathbf{1}_{(0,T_m]}\mathbin{\cdot}M^{T_m}\right)_t,
+\qquad t\leq T_n\wedge T_m.
+\]
+Hence they define a continuous local martingale \(H\mathbin{\cdot}M\) on all finite time intervals. Every continuous local martingale starting at zero belongs to \(\mathcal{M}_{0,\mathrm{loc}}^2\).</p>
+<h3 id="continuous-semimartingales"><a class="anchor" href="#continuous-semimartingales">Continuous semimartingales</a></h3>
+<div class="thm thm-definition" id="definition-4-3">
+<div class="thm-head"><a class="thm-name" href="#definition-4-3">Definition 4.3</a>.</div>
+<p>A continuous adapted process \(X\) is a <em>continuous semimartingale</em> if it has a decomposition
+\[
+X_t=X_0+M_t+A_t,
+\]
+where \(X_0\) is \(\mathcal{F}_0\)-measurable, \(M\) is a continuous local martingale with \(M_0=0\), and \(A\) is a continuous adapted process of finite variation with \(A_0=0\).</p>
+</div>
+<p>This decomposition is unique. Indeed, the difference between two such decompositions would be a continuous local martingale of finite variation starting at zero. Such a process must be identically zero.</p>
+<p>Let \(X=X_0+M+A\) be a continuous semimartingale and let \(H\in lb\mathcal{P}\). Define
+\[
+H\mathbin{\cdot}X
+=
+H\mathbin{\cdot}M+H\mathbin{\cdot}A.
+\]
+The first term is the localized Itô integral. The second is the pathwise Lebesgue&ndash;Stieltjes integral
+\[
+(H\mathbin{\cdot}A)_t=\int_0^t H_s\,dA_s.
+\]
+This is well-defined locally because \(H\) is locally bounded and \(A\) has finite variation on compact time intervals.</p>
+<h3 id="quadratic-covariation-and-integration-by-parts"><a class="anchor" href="#quadratic-covariation-and-integration-by-parts">Quadratic covariation and integration by parts</a></h3>
+<p>If \(X=X_0+M+A\) and \(Y=Y_0+N+B\) are continuous semimartingales, define their quadratic covariation by
+\[
+[X,Y]:=[M,N].
+\]
+Finite-variation parts contribute no quadratic covariation, so this definition agrees with the limit of the usual sums of products of increments along partitions whose mesh tends to zero.</p>
+<div class="thm thm-theorem" id="theorem-4-4">
+<div class="thm-head"><a class="thm-name" href="#theorem-4-4">Theorem 4.4</a> <span class="thm-title">(Integration by parts)</span>.</div>
+<p>Let \(X\) and \(Y\) be continuous semimartingales. Then
+\[
+X_tY_t-X_0Y_0
+=
+\int_0^t X_s\,dY_s
++\int_0^t Y_s\,dX_s
++[X,Y]_t.
+\]
+In differential notation,
+\[
+d(XY)_t=X_t\,dY_t+Y_t\,dX_t+d[X,Y]_t.
+\]</p>
+</div>
+<div class="thm thm-lemma" id="lemma-4-5">
+<div class="thm-head"><a class="thm-name" href="#lemma-4-5">Lemma 4.5</a>.</div>
+<p>Let \(M\) be a bounded continuous martingale with \(M_0=0\), and let \(V\) be a continuous adapted process of finite variation with \(V_0=0\). Then
+\[
+M_t^2
+=
+2\int_0^t M_s\,dM_s+[M]_t,
+\]
+\[
+M_tV_t
+=
+\int_0^t M_s\,dV_s+\int_0^t V_s\,dM_s,
+\]
+and
+\[
+[M,V]_t=0.
+\]</p>
+</div>
+<div class="proof"><span class="proof-label">Proof sketch.</span>
+<p>For the first identity, introduce stopping times
+\[
+T_0^n=0,
+\qquad
+T_{k+1}^n
+=
+\inf\left\{t&gt;T_k^n:
+|M_t-M_{T_k^n}|&gt;2^{-n}\right\},
+\]
+and set \(t_k^n=t\wedge T_k^n\). Telescoping the increments of \(M^2\) gives
+\[
+\begin{aligned}
+M_t^2
+&amp;=\sum_{k\geq 1}\left(M_{t_k^n}^2-M_{t_{k-1}^n}^2\right)\\
+&amp;=
+2\sum_{k\geq 1}M_{t_{k-1}^n}
+       \left(M_{t_k^n}-M_{t_{k-1}^n}\right)
++\sum_{k\geq 1}
+       \left(M_{t_k^n}-M_{t_{k-1}^n}\right)^2.
+\end{aligned}
+\]
+The first sum is a stochastic integral with a simple predictable integrand. As \(n\to\infty\), it converges to \(\int_0^t M_s\,dM_s\); the second sum converges to \([M]_t\). These convergences hold in probability, and can be strengthened to uniform convergence in probability on compact time intervals.</p>
+<p>For the product \(MV\), use deterministic partitions with mesh tending to zero and write
+\[
+\begin{aligned}
+M_tV_t
+={}&amp;
+\sum_i M_{t_i^n}\bigl(V_{t_i^n}-V_{t_{i-1}^n}\bigr)\\
+&amp;+
+\sum_i V_{t_{i-1}^n}\bigl(M_{t_i^n}-M_{t_{i-1}^n}\bigr).
+\end{aligned}
+\]
+The two sums converge to \(\int_0^t M_s\,dV_s\) and \(\int_0^t V_s\,dM_s\), respectively. The sums of products of increments of \(M\) and \(V\) vanish in the limit because \(V\) has finite variation and both processes are continuous. Thus \([M,V]=0\), and the product identity follows.</p>
+<span class="qed" aria-label="end of proof">&#8718;</span></div>
+<div class="proof"><span class="proof-label">Proof of integration by parts.</span>
+<p>By localization, it suffices to prove the result when the local martingale parts are bounded. Write
+\[
+X=X_0+M+A,
+\qquad
+Y=Y_0+N+B.
+\]
+First take \(X_0=Y_0=0\). Applying the square identity to \(M+N\), and subtracting the square identities for \(M\) and \(N\), gives
+\[
+M_tN_t
+=
+\int_0^t M_s\,dN_s
++\int_0^t N_s\,dM_s
++[M,N]_t.
+\]
+The same argument, together with the finite-variation product rule, gives the corresponding identities for the mixed terms involving \(A\) and \(B\). The finite-variation terms satisfy the ordinary integration-by-parts rule, since their quadratic covariations vanish. Adding the resulting identities yields
+\[
+X_tY_t
+=
+\int_0^t X_s\,dY_s
++\int_0^t Y_s\,dX_s
++[M,N]_t.
+\]
+Since \([X,Y]=[M,N]\), this is the claimed formula. Nonzero initial values follow by applying the result to \(X-X_0\) and \(Y-Y_0\), or directly by the same calculation.</p>
+<span class="qed" aria-label="end of proof">&#8718;</span></div>
+<h3 id="ito-s-formula"><a class="anchor" href="#ito-s-formula">Itô's formula</a></h3>
+<div class="thm thm-theorem" id="theorem-4-6">
+<div class="thm-head"><a class="thm-name" href="#theorem-4-6">Theorem 4.6</a> <span class="thm-title">(Itô's formula)</span>.</div>
+<p>Let \(f:\mathbb{R}^n\to\mathbb{R}\) be \(C^2\), and let \(X^1,\ldots,X^n\) be continuous semimartingales. Then
+\[
+\begin{aligned}
+f(X_t^1,\ldots,X_t^n)
+={}&amp;f(X_0^1,\ldots,X_0^n)\\
+&amp;+\sum_{i=1}^n
+\int_0^t
+\frac{\partial f}{\partial x_i}
+(X_s^1,\ldots,X_s^n)\,dX_s^i\\
+&amp;+\frac12\sum_{i,j=1}^n
+\int_0^t
+\frac{\partial^2 f}{\partial x_i\partial x_j}
+(X_s^1,\ldots,X_s^n)\,d[X^i,X^j]_s.
+\end{aligned}
+\]
+Equivalently, in differential notation,
+\[
+df(X_t)
+=
+\sum_{i=1}^n \partial_i f(X_t)\,dX_t^i
++\frac12\sum_{i,j=1}^n
+\partial_{ij}f(X_t)\,d[X^i,X^j]_t.
+\]</p>
+</div>
+<h2 id="lecture-19"><a class="anchor" href="#lecture-19">Lecture 19</a></h2>
+<h3 id="ito-s-formula-in-several-dimensions"><a class="anchor" href="#ito-s-formula-in-several-dimensions">Itô's formula in several dimensions</a></h3>
+<p>Let \(X=(X^1,\ldots,X^n)\) be a continuous semimartingale and let
+\(f\in C^2(\mathbb{R}^n)\). Then
+\[
+\begin{aligned}
+f(X_t)-f(X_0)
+={}&amp;
+\sum_{i=1}^n \int_0^t \partial_i f(X_s)\,dX_s^i\\
+&amp;+\frac12\sum_{i,j=1}^n
+\int_0^t \partial_{ij}f(X_s)\,d[X^i,X^j]_s.
+\end{aligned}
+\]
+Here \([X^i,X^j]\) denotes the quadratic covariation of \(X^i\) and \(X^j\). In differential notation,
+\[
+df(X_t)
+=
+\sum_{i=1}^n \partial_i f(X_t)\,dX_t^i
++\frac12\sum_{i,j=1}^n
+\partial_{ij}f(X_t)\,d[X^i,X^j]_t.
+\]
+The second-order term is the correction that distinguishes Itô's formula from the ordinary chain rule.</p>
+<h3 id="stopping-and-associativity-properties"><a class="anchor" href="#stopping-and-associativity-properties">Stopping and associativity properties</a></h3>
+<p>Let \(M\) and \(N\) be continuous local martingales, and let \(H\) and \(K\) be locally bounded predictable processes. The stochastic integral satisfies
+\[
+(H\mathbin{\cdot}M)_t
+:=\int_0^t H_s\,dM_s.
+\]</p>
+<p>Two useful identities are:
+\[
+(H\mathbin{\cdot}M)^T
+=
+H\mathbin{\cdot}M^T,
+\qquad
+M^T_t:=M_{t\wedge T},
+\]
+and
+\[
+H\mathbin{\cdot}(K\mathbin{\cdot}M)
+=
+(HK)\mathbin{\cdot}M.
+\]
+The first identity says that stopping the stochastic integral at \(T\) is the same as integrating against the stopped martingale. The second is the associativity property of stochastic integration.</p>
+<p>These identities follow first for bounded integrands and square-integrable martingales. The general local statement follows by stopping the processes when their sizes and quadratic variations exceed fixed bounds, proving the identities for the stopped processes, and then letting those bounds increase.</p>
+<p>For example, suppose \(M\) is a square-integrable martingale and \(H,K\) are bounded predictable processes. Approximate \(K\) in the stochastic-integral norm by simple predictable processes \(K^{(m)}\). For each such simple process, associativity follows directly from the definition of the stochastic integral. Moreover, by the Itô isometry,
+\[
+\begin{aligned}
+\mathbb{E}\left[
+\left(
+H\mathbin{\cdot}(K^{(m)}\mathbin{\cdot}M)_\infty
+-
+H\mathbin{\cdot}(K\mathbin{\cdot}M)_\infty
+\right)^2
+\right]
+&amp;=
+\mathbb{E}\int_0^\infty
+H_s^2(K_s^{(m)}-K_s)^2\,d[M]_s\\
+&amp;\longrightarrow 0.
+\end{aligned}
+\]
+The same estimate gives convergence of
+\((HK^{(m)})\mathbin{\cdot}M\) to \((HK)\mathbin{\cdot}M\). Passing to the limit proves the identity.</p>
+<h3 id="ito-s-formula-for-a-continuous-semimartingale"><a class="anchor" href="#ito-s-formula-for-a-continuous-semimartingale">Itô's formula for a continuous semimartingale</a></h3>
+<p>We derive the one-dimensional formula. Let
+\[
+X=M+A,
+\]
+where \(M\) is a continuous local martingale and \(A\) is a continuous finite-variation process. For \(f\in C^2(\mathbb{R})\), Itô's formula states that
+\[
+f(X_t)
+=
+f(X_0)
++\int_0^t f'(X_s)\,dX_s
++\frac12\int_0^t f''(X_s)\,d[X]_s.
+\]
+Since \(A\) has finite variation, its quadratic variation and its covariation with the continuous local martingale \(M\) vanish. Thus
+\[
+[X]=[M].
+\]</p>
+<p>A proof can be organized by first establishing the formula for polynomials, then extending it to \(C^2\) functions.</p>
+<p><strong class="run-in">Step 1: The product formula.</strong> If \(F\) and \(G\) are continuous semimartingales, integration by parts gives
+\[
+F_tG_t-F_0G_0
+=
+\int_0^t F_s\,dG_s
++\int_0^t G_s\,dF_s
++[F,G]_t.
+\]
+In particular, taking \(F=G=X\),
+\[
+X_t^2-X_0^2
+=
+2\int_0^t X_s\,dX_s+[X]_t.
+\]
+Applying integration by parts repeatedly gives Itô's formula for every polynomial.</p>
+<p><strong class="run-in">Step 2: Apply Itô's formula to two functions.</strong> Suppose the formula holds for \(f\) and \(g\). Their compositions \(F_t=f(X_t)\) and \(G_t=g(X_t)\) are continuous semimartingales. The product formula gives
+\[
+F_tG_t-F_0G_0
+=
+\int_0^t F_s\,dG_s
++\int_0^t G_s\,dF_s
++[F,G]_t.
+\]
+From the formulas for \(f(X)\) and \(g(X)\), their local-martingale parts are
+\[
+\int_0^t f'(X_s)\,dM_s,
+\qquad
+\int_0^t g'(X_s)\,dM_s.
+\]
+Their finite-variation parts have zero quadratic covariation with every continuous semimartingale. Therefore,
+\[
+[F,G]_t
+=
+\int_0^t f'(X_s)g'(X_s)\,d[M]_s.
+\]
+Substituting the formulas for \(dF_s\), \(dG_s\), and \([F,G]\) into the product formula yields
+\[
+\begin{aligned}
+f(X_t)g(X_t)-f(X_0)g(X_0)
+={}&amp;
+\int_0^t (fg)'(X_s)\,dX_s\\
+&amp;+\frac12\int_0^t (fg)''(X_s)\,d[M]_s.
+\end{aligned}
+\]
+Thus, if the formula holds for \(f\) and \(g\), it holds for their product.</p>
+<p>Consequently, the class of functions for which the formula holds contains all polynomials: the formula holds for constants and the identity function, and the product argument builds all polynomial functions from them.</p>
+<p><strong class="run-in">Step 3: Extend from polynomials to \(C^2\) functions.</strong> Fix a compact interval \(K\). Polynomials are dense in \(C^2(K)\) with respect to the norm
+\[
+\|h\|_{C^2(K)}
+=
+\sup_{x\in K}|h(x)|
++\sup_{x\in K}|h'(x)|
++\sup_{x\in K}|h''(x)|.
+\]
+One way to see this is to approximate \(f''\) uniformly on \(K\) by polynomials, then integrate the approximating polynomials twice, choosing the constants of integration to match \(f\) and \(f'\) at one point of \(K\). This gives polynomials \(p_m\) such that \(p_m,p_m',p_m''\) converge uniformly to \(f,f',f''\), respectively, on \(K\).</p>
+<p>To apply this on a random interval, stop \(X\) when either its size or the quadratic variation of its local-martingale part becomes large. For example, set
+\[
+\tau_n
+=
+\inf\{t\geq 0:\ |X_t|+[M]_t\geq n\}.
+\]
+On each bounded time interval, \(X\) stopped at \(\tau_n\) takes values in a compact interval and has bounded quadratic variation. Apply the polynomial formula to \(p_m(X_{t\wedge\tau_n})\), then let \(m\to\infty\). Uniform convergence of the functions and their first two derivatives gives convergence of the finite-variation terms and, by localization and the Itô isometry, of the stochastic-integral terms. Hence the formula holds for \(f\in C^2\) up to \(\tau_n\). Finally, let \(n\to\infty\) to obtain the formula for \(X\).</p>
+<h3 id="a-related-convergence-argument"><a class="anchor" href="#a-related-convergence-argument">A related convergence argument</a></h3>
+<p>In the approximation proof, stochastic-integral terms can be controlled using the Itô isometry. For instance, if \(f_m'\to f'\) uniformly on a compact interval containing the stopped process \(X^{\tau_n}\), then
+\[
+\mathbb{E}\left[
+\left(
+\int_0^{t\wedge\tau_n}
+\bigl(f_m'(X_s)-f'(X_s)\bigr)\,dM_s
+\right)^2
+\right]
+=
+\mathbb{E}\int_0^{t\wedge\tau_n}
+\bigl(f_m'(X_s)-f'(X_s)\bigr)^2\,d[M]_s
+\longrightarrow 0.
+\]
+The finite-variation integrals converge by uniform convergence of the integrands and the finite variation of \(A\). The second-order terms converge by uniform convergence of \(f_m''\) and the finiteness of \([M]_{t\wedge\tau_n}\). These are the key ingredients that allow the polynomial identity to pass to a general \(C^2\) function.</p>
+<h2 id="lecture-20"><a class="anchor" href="#lecture-20">Lecture 20</a></h2>
+<p>In differential notation, Itô's formula for a twice continuously differentiable function \(f\) and a continuous semimartingale \(X\) is
+\[
+df(X_t)
+=
+f'(X_t)\,dX_t
++
+\frac{1}{2}f''(X_t)\,d[X]_t.
+\]
+Here and below, differential notation is shorthand for the corresponding integral identity.</p>
+<div class="thm thm-example" id="example-4-7">
+<div class="thm-head"><a class="thm-name" href="#example-4-7">Example 4.7</a> <span class="thm-title">(Stochastic exponentials)</span>.</div>
+<p>Let \(X\) be a continuous semimartingale with \(X_0=0\). There is a unique continuous semimartingale \(Z\) satisfying \(Z_0=1\) and
+\[
+Z_t=1+\int_0^t Z_s\,dX_s,
+\qquad\text{equivalently}\qquad
+dZ_t=Z_t\,dX_t.
+\]
+Its solution, called the stochastic exponential of \(X\), is
+\[
+Z_t=\mathcal{E}(X)_t
+=
+\exp\!\left(X_t-\frac{1}{2}[X]_t\right).
+\]</p>
+</div>
+<div class="proof"><span class="proof-label">Proof.</span>
+<p>Itô's formula verifies that the displayed process satisfies the stochastic differential equation. To prove uniqueness, set
+\[
+Y_t=\exp\!\left(-X_t+\frac{1}{2}[X]_t\right).
+\]
+Itô's formula gives
+\[
+dY_t=-Y_t\,dX_t+Y_t\,d[X]_t.
+\]
+If \(Z\) is any solution, the product rule yields
+\begin{align*}
+d(Y_tZ_t)
+&amp;=Y_t\,dZ_t+Z_t\,dY_t+d[Y,Z]_t\\
+&amp;=Y_tZ_t\,dX_t
+  +Z_t\bigl(-Y_t\,dX_t+Y_t\,d[X]_t\bigr)
+  -Y_tZ_t\,d[X]_t\\
+&amp;=0.
+\end{align*}
+Thus \(Y_tZ_t\) is constant. Since \(Y_0Z_0=1\), we obtain
+\[
+Z_t=Y_t^{-1}
+=\exp\!\left(X_t-\frac{1}{2}[X]_t\right).
+\]</p>
+<span class="qed" aria-label="end of proof">&#8718;</span></div>
+<p>For a Brownian motion \(B\), \([B]_t=t\), so its stochastic exponential is
+\[
+\mathcal{E}(B)_t=e^{B_t-t/2}.
+\]</p>
+<div class="thm thm-theorem" id="theorem-4-8">
+<div class="thm-head"><a class="thm-name" href="#theorem-4-8">Theorem 4.8</a> <span class="thm-title">(Lévy's characterization)</span>.</div>
+<p>A continuous local martingale \(B\) with \(B_0=0\) and \([B]_t=t\) is a standard Brownian motion.</p>
+</div>
+<div class="proof"><span class="proof-label">Proof.</span>
+<p>For \(\theta\in\mathbb{R}\), define
+\[
+M_t^\theta
+=
+\exp\!\left(i\theta B_t+\frac{1}{2}\theta^2t\right).
+\]
+Itô's formula gives
+\[
+dM_t^\theta=i\theta M_t^\theta\,dB_t,
+\]
+so \(M^\theta\) is a complex-valued continuous local martingale. On every bounded time interval its absolute value is bounded by a deterministic constant, hence it is a martingale. Therefore, for \(0\le s&lt;t\),
+\begin{align*}
+\mathbb{E}\!\left[
+e^{i\theta B_t}e^{\theta^2t/2}\mid\mathcal{F}_s
+\right]
+&amp;=e^{i\theta B_s}e^{\theta^2s/2},\\
+\mathbb{E}\!\left[
+e^{i\theta(B_t-B_s)}\mid\mathcal{F}_s
+\right]
+&amp;=e^{-\theta^2(t-s)/2}.
+\end{align*}
+The right-hand side is the characteristic function of a centered normal random variable with variance \(t-s\), and it is deterministic. Uniqueness of characteristic functions (also applied after conditioning on \(\mathcal{F}_s\)) shows that \(B_t-B_s\) is independent of \(\mathcal{F}_s\) and has distribution \(\mathcal{N}(0,t-s)\). Thus \(B\) has independent Gaussian increments, and its paths are continuous; consequently, it is a standard Brownian motion.</p>
+<span class="qed" aria-label="end of proof">&#8718;</span></div>
+<p>The next theorem says that every square-integrable random variable measurable with respect to the Brownian filtration can be represented using a stochastic integral with respect to the Brownian motion.</p>
+<div class="thm thm-theorem" id="theorem-4-9">
+<div class="thm-head"><a class="thm-name" href="#theorem-4-9">Theorem 4.9</a> <span class="thm-title">(Martingale representation)</span>.</div>
+<p>Let \(B=(B_t)_{t\geq 0}\) be an \(n\)-dimensional Brownian motion, and let \((\mathcal{G}_t)_{t\geq0}\) be its filtration, augmented in the usual way. If \(Y\in L^2(\mathcal{G}_\infty)\), then there is a \((\mathcal{G}_t)\)-predictable \(\mathbb{R}^n\)-valued process \(H\) such that
+\[
+\mathbb{E}\!\left[\int_0^\infty |H_s|^2\,ds\right]&lt;\infty
+\]
+and
+\[
+\mathbb{E}[Y\mid\mathcal{G}_t]
+=
+\mathbb{E}[Y]+\int_0^t H_s\cdot dB_s.
+\]
+The integrand \(H\) is unique up to equality almost everywhere with respect to the product measure \(dt\times d\mathbb{P}\).</p>
+</div>
+<p>The usual augmentation of a filtered probability space is the smallest enlargement that makes the filtration complete and right-continuous. In the Brownian setting, one completes the ambient \(\sigma\)-algebra and sets
+\[
+\mathcal{F}_t
+=
+\bigcap_{a&gt;t}\sigma(\mathcal{G}_a\cup\mathcal{N}),
+\]
+where \(\mathcal{N}\) denotes the collection of \(\mathbb{P}\)-null sets (and their subsets) in the completed ambient \(\sigma\)-algebra.</p>
+<p>We give a sketch of the proof. Let \(T&gt;0\) be fixed. It is enough first to prove the result for \(Y\in L^2(\mathcal{G}_T)\); subtracting \(\mathbb{E}[Y]\), we may assume \(\mathbb{E}[Y]=0\). Define
+\[
+\|H\|_{2,T}
+=
+\left(
+\mathbb{E}\!\left[\int_0^T |H_s|^2\,ds\right]
+\right)^{1/2}
+\]
+and
+\[
+L_T^2(B)
+=
+\left\{
+H:\ H\text{ is }(\mathcal{G}_t)\text{-predictable and }\|H\|_{2,T}&lt;\infty
+\right\}.
+\]
+This is a Hilbert space, and the Itô integral
+\[
+I(H)=\int_0^T H_s\cdot dB_s
+\]
+is an isometry from \(L_T^2(B)\) into \(L^2(\mathcal{G}_T)\). Hence its range
+\[
+V=I\bigl(L_T^2(B)\bigr)
+\]
+is a closed subspace of
+\[
+L_0^2(\mathcal{G}_T)
+=
+\left\{
+U\in L^2(\mathcal{G}_T):\mathbb{E}[U]=0
+\right\}.
+\]
+It remains to show that \(V=L_0^2(\mathcal{G}_T)\). One proves this by showing that any \(U\in V^\perp\) must be zero; the details are omitted here.</p>
+<div class="thm thm-theorem" id="theorem-4-10">
+<div class="thm-head"><a class="thm-name" href="#theorem-4-10">Theorem 4.10</a>.</div>
+<p>Every local martingale with respect to the usual augmentation of the Brownian filtration is continuous and can be written as a stochastic integral with respect to \(B\):
+\[
+M_t=M_0+\int_0^t H_s\cdot dB_s,
+\]
+where \(H\) is predictable and
+\[
+\int_0^t |H_s|^2\,ds&lt;\infty
+\qquad\text{for every }t\geq0,\quad\text{almost surely}.
+\]</p>
+</div>
+<div class="proof"><span class="proof-label">Proof.</span>
+<p>The key point is to show that every local martingale adapted to the Brownian filtration is continuous. Once this is established, localize \(M\) by stopping times, for example
+\[
+T_n=\inf\{t\geq0:|M_t|&gt;n\}\wedge n.
+\]
+The stopped processes are bounded local martingales and hence square-integrable martingales. Applying the martingale representation theorem to them and patching the representations gives the claimed local stochastic-integral representation.</p>
+<span class="qed" aria-label="end of proof">&#8718;</span></div>
+<h2 id="lecture-21"><a class="anchor" href="#lecture-21">Lecture 21</a></h2>
+<h3 id="continuity-of-local-martingales-in-the-brownian-filtration"><a class="anchor" href="#continuity-of-local-martingales-in-the-brownian-filtration">Continuity of local martingales in the Brownian filtration</a></h3>
+<p>Let \(M\) be a local martingale with respect to the usual augmentation of the filtration generated by a Brownian motion \(B\). By localization (and stopping at deterministic times), choose a sequence of bounded martingales \((M^n)_{n\geq1}\) such that
+\[
+\|M_\infty-M_\infty^n\|_{L^1}\leq 3^{-n}.
+\]
+Here \(M_\infty^n\) denotes the terminal value of the \(n\)th stopped martingale. Doob's maximal inequality, with \(p=1\), gives
+\[
+\mathbb{P}\!\left(
+\sup_{t\geq0}|M_t^n-M_t|&gt;2^{-n}
+\right)
+\leq
+2^n\,\mathbb{E}\!\left[|M_\infty^n-M_\infty|\right]
+\leq
+\left(\frac{2}{3}\right)^n.
+\]
+Since the right-hand side is summable, the Borel&ndash;Cantelli lemma implies that \(M^n\) converges uniformly to \(M\), almost surely. By the martingale representation theorem, each \(M^n\) has continuous paths, because it is a stochastic integral with respect to Brownian motion (up to its initial value). A uniform limit of continuous functions is continuous, so \(M\) is continuous.</p>
+<h3 id="cameron-martin-girsanov-theorem"><a class="anchor" href="#cameron-martin-girsanov-theorem">Cameron&ndash;Martin&ndash;Girsanov theorem</a></h3>
+<p>The next result is the Cameron&ndash;Martin change-of-measure theorem, also called the Girsanov theorem.</p>
+<p>Two probability measures \(\mathbb{P}\) and \(\mathbb{Q}\) on \((\Omega,\mathcal{F})\) are equivalent, written \(\mathbb{P}\sim\mathbb{Q}\), if each is absolutely continuous with respect to the other. Equivalently, they have the same null sets.</p>
+<p>Let \((\Omega,\mathcal{F},(\mathcal{F}_t)_{t\geq0})\) be a filtered measurable space, and let \(\mathbb{P}\) and \(\mathbb{Q}\) be equivalent probability measures on it. The theorem has the following parts.</p>
+<ol>
+<li>There is a càdlàg \(\mathbb{P}\)-martingale \(L=(L_t)_{t\geq0}\) such that, for every \(t\geq0\), \(L_t\) is a version of
+\[
+\left.\frac{d\mathbb{Q}}{d\mathbb{P}}\right|_{\mathcal{F}_t}.
+\]</li>
+<li>If \(M\) is a \(\mathbb{Q}\)-martingale, then \(LM\) is a \(\mathbb{P}\)-martingale.</li>
+<li>A process \(M\) is a \(\mathbb{Q}\)-local martingale if and only if \(LM\) is a \(\mathbb{P}\)-local martingale.</li>
+</ol>
+<div class="proof"><span class="proof-label">Proof of (1)&ndash;(3).</span>
+<p>For (1), let
+\[
+L_\infty=\frac{d\mathbb{Q}}{d\mathbb{P}}
+\]
+and define the càdlàg modification
+\[
+L_t=\mathbb{E}_{\mathbb{P}}[L_\infty\mid\mathcal{F}_t].
+\]
+The existence of a càdlàg modification follows from the usual conditions on the filtration. For \(A\in\mathcal{F}_t\),
+\[
+\mathbb{E}_{\mathbb{P}}[L_t\mathbf{1}_A]
+=
+\mathbb{E}_{\mathbb{P}}[L_\infty\mathbf{1}_A]
+=
+\mathbb{Q}(A),
+\]
+so \(L_t\) is a version of the Radon&ndash;Nikodym derivative on \(\mathcal{F}_t\).</p>
+<p>For (2), suppose \(M\) is a \(\mathbb{Q}\)-martingale. If \(s\leq t\) and \(A\in\mathcal{F}_s\), then
+\[
+\mathbb{E}_{\mathbb{P}}[L_tM_t\mathbf{1}_A]
+=
+\mathbb{E}_{\mathbb{Q}}[M_t\mathbf{1}_A]
+=
+\mathbb{E}_{\mathbb{Q}}[M_s\mathbf{1}_A]
+=
+\mathbb{E}_{\mathbb{P}}[L_sM_s\mathbf{1}_A].
+\]
+Thus \(LM\) is a \(\mathbb{P}\)-martingale. The converse direction follows by the same argument with \(\mathbb{P}\) and \(\mathbb{Q}\) interchanged.</p>
+<p>For (3), the result follows by applying (2) to a localizing sequence: a localizing sequence for \(M\) under \(\mathbb{Q}\) also localizes \(LM\) under \(\mathbb{P}\), and conversely.</p>
+<span class="qed" aria-label="end of proof">&#8718;</span></div>
+<h3 id="continuous-change-of-measure"><a class="anchor" href="#continuous-change-of-measure">Continuous change of measure</a></h3>
+<p>Assume now that the density process
+\[
+Z_t=\mathbb{E}_{\mathbb{P}}\!\left[
+\left.\frac{d\mathbb{Q}}{d\mathbb{P}}\right|\mathcal{F}_t
+\right]
+\]
+has continuous paths, and let \(M\) be a continuous \(\mathbb{P}\)-local martingale. Since \(\mathbb{P}\sim\mathbb{Q}\), \(Z_t&gt;0\) almost surely for each \(t\). Define
+\[
+X_t=\int_0^t Z_s^{-1}\,dZ_s,
+\qquad
+N_t=M_t-[M,X]_t.
+\]
+Then \(N\) is a continuous \(\mathbb{Q}\)-local martingale, and
+\[
+[N]_t=[M]_t.
+\]
+In particular, since \(dZ_t=Z_t\,dX_t\), the density process is the stochastic exponential
+\[
+Z_t=Z_0\,\mathcal{E}(X)_t.
+\]</p>
+<div class="proof"><span class="proof-label">Proof.</span>
+<p>It is enough to show that \(NZ\) is a \(\mathbb{P}\)-local martingale; the change-of-measure result above then implies that \(N\) is a \(\mathbb{Q}\)-local martingale. Using integration by parts and \(dZ_t=Z_t\,dX_t\),
+\[
+\begin{aligned}
+d(M_tZ_t)
+&amp;=M_t\,dZ_t+Z_t\,dM_t+d[M,Z]_t,\\
+d\bigl([M,X]_tZ_t\bigr)
+&amp;=[M,X]_t\,dZ_t+Z_t\,d[M,X]_t
+  +d[[M,X],Z]_t.
+\end{aligned}
+\]
+The process \([M,X]\) has finite variation, so its quadratic covariation with the continuous semimartingale \(Z\) is zero. Also,
+\[
+d[M,Z]_t=Z_t\,d[M,X]_t,
+\]
+because \(dZ_t=Z_t\,dX_t\). Subtracting the two displays gives
+\[
+d(N_tZ_t)=N_t\,dZ_t+Z_t\,dM_t,
+\]
+which is a sum of stochastic integrals with respect to \(\mathbb{P}\)-local martingales. Therefore \(NZ\) is a \(\mathbb{P}\)-local martingale. Finally, \([M,X]\) has finite variation, so subtracting it does not change quadratic variation:
+\[
+[N]_t=[M]_t.
+\]</p>
+<span class="qed" aria-label="end of proof">&#8718;</span></div>
 <nav class="pager"><span><a href="stochastic-integrals.html">&larr; 3. Stochastic Integrals with Respect to Brownian Motion</a></span><span></span></nav>
 </main>
 </body>

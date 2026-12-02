@@ -124,6 +124,8 @@ def find_env_end(s, name, start):
 def slugify(text):
     text = re.sub(r"\x00M\d+\x00", "", text)
     text = re.sub(r"<[^>]+>", "", text)
+    # En/em dashes separate words (Cameron–Martin), so keep them as hyphens.
+    text = text.replace("\u2013", "-").replace("\u2014", "-")
     # Drop accents (Itô -> Ito) so slugs stay readable.
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     text = re.sub(r"[^a-zA-Z0-9]+", "-", text).strip("-").lower()

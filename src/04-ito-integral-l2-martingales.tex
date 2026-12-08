@@ -890,3 +890,168 @@ which is a sum of stochastic integrals with respect to \(\mathbb{P}\)-local mart
 [N]_t=[M]_t.
 \]
 \end{proof}
+
+\section{Lecture 22}
+
+Let
+\[
+    \Omega = C(\R^+,\R^n),
+\]
+and define the coordinate process $X=\{X_t\}_{t\geq 0}$ by
+\[
+    X_t(\omega)=\omega(t), \qquad \omega\in\Omega.
+\]
+We equip $\Omega$ with the sigma-algebra
+\[
+    \F^0 = \sigma(X_t:t\geq 0)
+\]
+and let $\Prob$ be Wiener measure, the law of an $n$-dimensional
+Brownian motion starting at zero. Write $\F$ for the completion of
+$\F^0$ under $\Prob$.
+
+The \emph{natural filtration} of the coordinate process is
+\[
+    \F_t^0=\sigma(X_s:0\leq s\leq t).
+\]
+We write $\{\F_t\}_{t\geq 0}$ for its usual augmentation. With this
+filtration, $X$ is an $n$-dimensional Brownian motion under $\Prob$.
+This construction is called \emph{canonical Wiener space}, and the
+$X_t$ are called the \emph{coordinate maps}.
+
+\begin{theorem}[Girsanov]
+\begin{enumerate}
+    \item Let $\Q$ be a probability measure on $(\Omega,\F)$
+    equivalent to $\Prob$, and let
+    \[
+        Z_t
+        \coloneqq
+        \left.\frac{d\Q}{d\Prob}\right|_{\F_t}
+        =
+        \E_\Prob\left[
+            \left.\frac{d\Q}{d\Prob}\right|\F_t
+        \right].
+    \]
+    Then there exists an $\R^n$-valued predictable process $C$
+    satisfying
+    \[
+        \int_0^t |C_s|^2\,ds<\infty
+        \qquad \Prob\text{-almost surely, for every }t<\infty,
+    \]
+    such that
+    \[
+        Z_t
+        =
+        \exp\left(
+            \int_0^t C_s\cdot dX_s
+            -\frac12\int_0^t |C_s|^2\,ds
+        \right).
+    \]
+    Under $\Q$, the process
+    \[
+        \widetilde X_t
+        \coloneqq X_t-\int_0^t C_s\,ds
+    \]
+    is an $n$-dimensional $\{\F_t\}$-Brownian motion.
+
+    \item Let $\nu$ be an $\R^n$-valued predictable process such that
+    \[
+        \int_0^t |\nu_s|^2\,ds<\infty
+        \qquad \Prob\text{-almost surely, for every }t<\infty.
+    \]
+    Suppose that the stochastic exponential
+    \[
+        \zeta_t
+        \coloneqq
+        \exp\left(
+            \int_0^t \nu_s\cdot dX_s
+            -\frac12\int_0^t |\nu_s|^2\,ds
+        \right)
+    \]
+    is a uniformly integrable $\Prob$-martingale. Define a probability
+    measure $\Q$ on $(\Omega,\F)$ by
+    \[
+        \frac{d\Q}{d\Prob}=\zeta_\infty.
+    \]
+    Then
+    \[
+        X_t-\int_0^t \nu_s\,ds
+    \]
+    is an $n$-dimensional Brownian motion under $\Q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}
+    \item The density process $Z$ is a uniformly integrable
+    $\Prob$-martingale. By the martingale representation theorem for
+    Brownian filtration, it has a continuous version. We use this
+    version throughout.
+
+    Since $\Q$ and $\Prob$ are equivalent, $Z_t>0$ for all finite
+    $t$, almost surely. Also, $\F_0$ is $\Prob$-trivial, so $Z_0=1$.
+    Define the stochastic logarithm
+    \[
+        Y_t=\int_0^t \frac{1}{Z_s}\,dZ_s.
+    \]
+    The process $Y$ is a continuous local martingale. By the
+    martingale representation theorem, there is a predictable
+    $\R^n$-valued process $C$ such that
+    \[
+        Y_t=\int_0^t C_s\cdot dX_s.
+    \]
+    Since $dZ_t=Z_t\,dY_t$ and $Z_0=1$,
+    \[
+        Z_t=\mcal E(Y)_t
+        =
+        \exp\left(
+            \int_0^t C_s\cdot dX_s
+            -\frac12\int_0^t |C_s|^2\,ds
+        \right).
+    \]
+
+    The preceding change-of-measure result implies that, for each
+    $i=1,\ldots,n$,
+    \[
+        \widetilde X_t^i
+        \coloneqq
+        X_t^i-[X^i,Y]_t
+        =
+        X_t^i-\int_0^t C_s^i\,ds
+    \]
+    is a continuous $\Q$-local martingale. Moreover, adding a
+    continuous finite-variation process does not change quadratic
+    covariation, so
+    \[
+        [\widetilde X^i,\widetilde X^j]_t
+        =[X^i,X^j]_t
+        =\delta_{ij}t.
+    \]
+    By L\'evy's characterization, $\widetilde X$ is an
+    $n$-dimensional Brownian motion under $\Q$.
+
+    \item Since $\zeta$ is a uniformly integrable martingale, it is
+    closed by $\zeta_\infty$. Hence
+    \[
+        \left.\frac{d\Q}{d\Prob}\right|_{\F_t}
+        =\E_\Prob[\zeta_\infty\mid\F_t]
+        =\zeta_t.
+    \]
+    In particular, because $\zeta_t>0$ almost surely, $\Q$ and
+    $\Prob$ are equivalent on each $\F_t$. The same change-of-measure
+    argument as in part (1), applied on each finite time interval,
+    shows that
+    \[
+        X_t-\int_0^t \nu_s\,ds
+    \]
+    is a Brownian motion under $\Q$.
+\end{enumerate}
+\end{proof}
+
+\begin{remark}
+In part (2), uniform integrability ensures that $\Q$ is a probability
+measure on $\F$ with density $\zeta_\infty$. However, it does not
+necessarily imply that $\Q$ and $\Prob$ are equivalent on all of
+$\F$: it is possible that $\zeta_\infty=0$ on a set of positive
+$\Prob$-probability. They are nevertheless equivalent on every
+finite-time sigma-algebra $\F_t$.
+\end{remark}

@@ -37,6 +37,7 @@ CHAPTERS = [
     ("brownian-motion", "02-brownian-motion.tex"),
     ("stochastic-integrals", "03-stochastic-integrals.tex"),
     ("ito-integral-l2-martingales", "04-ito-integral-l2-martingales.tex"),
+    ("stochastic-differential-equations", "05-stochastic-differential-equations.tex"),
 ]
 
 THEOREM_ENVS = {

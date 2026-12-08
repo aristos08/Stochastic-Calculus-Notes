@@ -16,7 +16,9 @@
       Prob: "\\mathbb{P}",
       E: "\\mathbb{E}",
       F: "\\mathcal{F}",
-      R: "\\mathbb{R}"
+      R: "\\mathbb{R}",
+      Q: "\\mathbb{Q}",
+      coloneqq: "\\mathrel{\\mathop{:}}="
       }
     },
     chtml: { displayAlign: 'center' },
@@ -36,7 +38,8 @@
 <a href="#lecture-18">Lecture 18</a>
 <a href="#lecture-19">Lecture 19</a>
 <a href="#lecture-20">Lecture 20</a>
-<a href="#lecture-21">Lecture 21</a></div>
+<a href="#lecture-21">Lecture 21</a>
+<a href="#lecture-22">Lecture 22</a></div>
 </nav>
 <main>
 <h1>Chapter 4<br><span class="chapter-name">Construction of Itô's Integral with Respect to Continuous $L^2$-Bounded Martingales</span></h1>
@@ -801,7 +804,164 @@ which is a sum of stochastic integrals with respect to \(\mathbb{P}\)-local mart
 [N]_t=[M]_t.
 \]</p>
 <span class="qed" aria-label="end of proof">&#8718;</span></div>
-<nav class="pager"><span><a href="stochastic-integrals.html">&larr; 3. Stochastic Integrals with Respect to Brownian Motion</a></span><span></span></nav>
+<h2 id="lecture-22"><a class="anchor" href="#lecture-22">Lecture 22</a></h2>
+<p>Let
+\[
+    \Omega = C(\R^+,\R^n),
+\]
+and define the coordinate process $X=\{X_t\}_{t\geq 0}$ by
+\[
+    X_t(\omega)=\omega(t), \qquad \omega\in\Omega.
+\]
+We equip $\Omega$ with the sigma-algebra
+\[
+    \F^0 = \sigma(X_t:t\geq 0)
+\]
+and let $\Prob$ be Wiener measure, the law of an $n$-dimensional
+Brownian motion starting at zero. Write $\F$ for the completion of
+$\F^0$ under $\Prob$.</p>
+<p>The <em>natural filtration</em> of the coordinate process is
+\[
+    \F_t^0=\sigma(X_s:0\leq s\leq t).
+\]
+We write $\{\F_t\}_{t\geq 0}$ for its usual augmentation. With this
+filtration, $X$ is an $n$-dimensional Brownian motion under $\Prob$.
+This construction is called <em>canonical Wiener space</em>, and the
+$X_t$ are called the <em>coordinate maps</em>.</p>
+<div class="thm thm-theorem" id="theorem-4-11">
+<div class="thm-head"><a class="thm-name" href="#theorem-4-11">Theorem 4.11</a> <span class="thm-title">(Girsanov)</span>.</div>
+<ol>
+<li>Let $\Q$ be a probability measure on $(\Omega,\F)$
+    equivalent to $\Prob$, and let
+    \[
+        Z_t
+        \coloneqq
+        \left.\frac{d\Q}{d\Prob}\right|_{\F_t}
+        =
+        \E_\Prob\left[
+            \left.\frac{d\Q}{d\Prob}\right|\F_t
+        \right].
+    \]
+    Then there exists an $\R^n$-valued predictable process $C$
+    satisfying
+    \[
+        \int_0^t |C_s|^2\,ds&lt;\infty
+        \qquad \Prob\text{-almost surely, for every }t&lt;\infty,
+    \]
+    such that
+    \[
+        Z_t
+        =
+        \exp\left(
+            \int_0^t C_s\cdot dX_s
+            -\frac12\int_0^t |C_s|^2\,ds
+        \right).
+    \]
+    Under $\Q$, the process
+    \[
+        \widetilde X_t
+        \coloneqq X_t-\int_0^t C_s\,ds
+    \]
+    is an $n$-dimensional $\{\F_t\}$-Brownian motion.</li>
+<li>Let $\nu$ be an $\R^n$-valued predictable process such that
+    \[
+        \int_0^t |\nu_s|^2\,ds&lt;\infty
+        \qquad \Prob\text{-almost surely, for every }t&lt;\infty.
+    \]
+    Suppose that the stochastic exponential
+    \[
+        \zeta_t
+        \coloneqq
+        \exp\left(
+            \int_0^t \nu_s\cdot dX_s
+            -\frac12\int_0^t |\nu_s|^2\,ds
+        \right)
+    \]
+    is a uniformly integrable $\Prob$-martingale. Define a probability
+    measure $\Q$ on $(\Omega,\F)$ by
+    \[
+        \frac{d\Q}{d\Prob}=\zeta_\infty.
+    \]
+    Then
+    \[
+        X_t-\int_0^t \nu_s\,ds
+    \]
+    is an $n$-dimensional Brownian motion under $\Q$.</li>
+</ol>
+</div>
+<div class="proof"><span class="proof-label">Proof.</span>
+<ol>
+<li><p>The density process $Z$ is a uniformly integrable
+    $\Prob$-martingale. By the martingale representation theorem for
+    Brownian filtration, it has a continuous version. We use this
+    version throughout.</p>
+<p>Since $\Q$ and $\Prob$ are equivalent, $Z_t&gt;0$ for all finite
+    $t$, almost surely. Also, $\F_0$ is $\Prob$-trivial, so $Z_0=1$.
+    Define the stochastic logarithm
+    \[
+        Y_t=\int_0^t \frac{1}{Z_s}\,dZ_s.
+    \]
+    The process $Y$ is a continuous local martingale. By the
+    martingale representation theorem, there is a predictable
+    $\R^n$-valued process $C$ such that
+    \[
+        Y_t=\int_0^t C_s\cdot dX_s.
+    \]
+    Since $dZ_t=Z_t\,dY_t$ and $Z_0=1$,
+    \[
+        Z_t=\mcal E(Y)_t
+        =
+        \exp\left(
+            \int_0^t C_s\cdot dX_s
+            -\frac12\int_0^t |C_s|^2\,ds
+        \right).
+    \]</p>
+<p>The preceding change-of-measure result implies that, for each
+    $i=1,\ldots,n$,
+    \[
+        \widetilde X_t^i
+        \coloneqq
+        X_t^i-[X^i,Y]_t
+        =
+        X_t^i-\int_0^t C_s^i\,ds
+    \]
+    is a continuous $\Q$-local martingale. Moreover, adding a
+    continuous finite-variation process does not change quadratic
+    covariation, so
+    \[
+        [\widetilde X^i,\widetilde X^j]_t
+        =[X^i,X^j]_t
+        =\delta_{ij}t.
+    \]
+    By Lévy's characterization, $\widetilde X$ is an
+    $n$-dimensional Brownian motion under $\Q$.</p></li>
+<li>Since $\zeta$ is a uniformly integrable martingale, it is
+    closed by $\zeta_\infty$. Hence
+    \[
+        \left.\frac{d\Q}{d\Prob}\right|_{\F_t}
+        =\E_\Prob[\zeta_\infty\mid\F_t]
+        =\zeta_t.
+    \]
+    In particular, because $\zeta_t&gt;0$ almost surely, $\Q$ and
+    $\Prob$ are equivalent on each $\F_t$. The same change-of-measure
+    argument as in part (1), applied on each finite time interval,
+    shows that
+    \[
+        X_t-\int_0^t \nu_s\,ds
+    \]
+    is a Brownian motion under $\Q$.</li>
+</ol>
+<span class="qed" aria-label="end of proof">&#8718;</span></div>
+<div class="thm thm-remark" id="remark-4-12">
+<div class="thm-head"><a class="thm-name" href="#remark-4-12">Remark 4.12</a>.</div>
+<p>In part (2), uniform integrability ensures that $\Q$ is a probability
+measure on $\F$ with density $\zeta_\infty$. However, it does not
+necessarily imply that $\Q$ and $\Prob$ are equivalent on all of
+$\F$: it is possible that $\zeta_\infty=0$ on a set of positive
+$\Prob$-probability. They are nevertheless equivalent on every
+finite-time sigma-algebra $\F_t$.</p>
+</div>
+<nav class="pager"><span><a href="stochastic-integrals.html">&larr; 3. Stochastic Integrals with Respect to Brownian Motion</a></span><span><a href="stochastic-differential-equations.html">5. Stochastic Differential Equations &rarr;</a></span></nav>
 </main>
 </body>
 </html>
